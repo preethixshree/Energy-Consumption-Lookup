@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Energy Consumption Lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<div class="container">
+    <div class="form-card">
+        <h2>Energy Consumption Lookup</h2>
+        <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label>SQL Instance</label>
+                <input
+                    type="text"
+                    id="instance"
+                    name="instance"
+                    placeholder="e.g. localhost\SQLEXPRESS">
+            </div>
+            <div class="form-group">
+                <label>Database Name</label>
+                <input
+                    type="text"
+                    id="dbname"
+                    name="dbname"
+                    placeholder="Enter database name">
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input
+                    type="text"
+                    id="uname"
+                    name="uname"
+                    placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password">
+            </div>
+            <div class="form-group">
+                <label>Select XML File</label>
+                <input
+                    type="file"
+                    id="xmlpath"
+                    name="xmlpath"
+                    accept=".xml"
+                    required>
+            </div>
+            <div class="form-group" id="dateGroup">
+                <label>Date</label>
+                <input type="date" id="date" name="date">
+            </div>
+            <div class="form-group" id="datetimeGroup">
+                <label>Date & Time</label>
+                <input type="datetime-local" id="datetime" name="datetime">
+            </div>
+            <div class="form-group checkbox-group">
+                <input
+                    type="checkbox"
+                    id="complete_day"
+                    name="complete_day">
+                <label for="complete_day">
+                    Complete Day View (24 Hours)
+                </label>
+            </div>
+            <button type="submit">
+                Return Energy Data
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

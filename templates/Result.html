@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Energy Consumption Results</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.8/js/dataTables.min.js"></script>
+    <script src="{{ url_for('static', filename='jquerylogic.js') }}"></script>
+</head>
+<body class="result-page">
+    <div class="container">
+        <a href="/" class="back-btn">Back to Lookup</a>
+        <h2>Energy Consumption Results</h2>
+        <div class="value-key">
+            <span>
+                Value Key: {{ value_key }}
+            </span>
+            <span>
+                Total Records: {{ record_count }}
+            </span>
+        </div>
+        <div class="table-container">
+            <table id="resulttable">
+                <thead>
+                    <tr>
+                        <th>Value ID</th>
+                        <th>Value Number</th>
+                        <th>Value Summary</th>
+                        <th>Variable</th>
+                        <th>Status</th>
+                        <th>Area Key</th>
+                        <th>Medium</th>
+                        <th>PLC Overflow</th>
+                        <th>Text ID</th>
+                        <th>PLC Factor</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ row.value_id }}</td>
+                        <td>{{ row.value_number }}</td>
+                        <td>{{ row.value_summary }}</td>
+                        <td>{{ row.variable }}</td>
+                        <td>{{ row.status }}</td>
+                        <td>{{ row.areakey }}</td>
+                        <td>{{ row.medium }}</td>
+                        <td>{{ row.plcoverflow }}</td>
+                        <td>{{ row.text_id }}</td>
+                        <td>{{ row.plcfactor }}</td>
+                        <td>{{ row.unit }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="summary-box">
+            Total Value Summary:
+            <span class="summary-value">
+                {{ "{:,.2f}".format(total_value_summary) }}
+            </span>
+        </div>
+    </div>
+</body>
+</html>
